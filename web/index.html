@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAAKSETU — Dravidian Code-Mixed Multi-Task NLP Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-bg-glow glow-1"></div>
+    <div class="auth-bg-glow glow-2"></div>
+    <div class="auth-container">
+      <div class="auth-badge">✦ MURIL • INDICBERT SHARED-ENCODER MTL</div>
+      <h1 class="auth-brand">
+        <span class="brand-white">VAAK</span><span class="brand-gradient">SETU</span>
+      </h1>
+      <p class="auth-subtitle">
+        Code-Mixed Sentiment, Offensive &amp; Emotion Intelligence for<br />
+        <span class="dravidian-scripts">తెలుగు • தமிழ் • ಕನ್ನಡ • മലയാളം</span>
+      </p>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="auth-tab-login" class="auth-tab active" type="button">↪ Login</button>
+          <button id="auth-tab-register" class="auth-tab" type="button">👤 Register</button>
+        </div>
+
+        <div id="auth-alert" class="auth-alert hidden"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="auth-form-header">
+            <div>
+              <h2>Welcome Back</h2>
+              <p>Sign in with your registered email and password to open your dashboard.</p>
+            </div>
+            <div class="shield-badge">🛡</div>
+          </div>
+
+          <label class="field-label" for="login-email">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input id="login-email" type="email" placeholder="student@gmail.com" required />
+          </div>
+
+          <label class="field-label" for="login-password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input id="login-password" type="password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pw" data-target="login-password" title="Show/Hide Password">👁</button>
+          </div>
+
+          <button class="btn-auth-submit" type="submit">↪ Sign In to VAAKSETU</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="auth-form-header">
+            <div>
+              <h2>Create Account</h2>
+              <p>Register for private user-scoped analytics, history, and MTL studio tools.</p>
+            </div>
+            <div class="shield-badge cyan">✦</div>
+          </div>
+
+          <label class="field-label" for="reg-name">Full Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input id="reg-name" type="text" placeholder="Dhanush" required />
+          </div>
+
+          <label class="field-label" for="reg-email">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input id="reg-email" type="email" placeholder="dhanush@gmail.com" required />
+          </div>
+
+          <div class="reg-grid">
+            <div>
+              <label class="field-label" for="reg-lang">Primary Language</label>
+              <div class="input-wrap">
+                <select id="reg-lang">
+                  <option value="Telugu">Telugu (తెలుగు)</option>
+                  <option value="Tamil">Tamil (தமிழ்)</option>
+                  <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+                  <option value="Malayalam">Malayalam (മലയാളം)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="reg-role">Role</label>
+              <div class="input-wrap">
+                <select id="reg-role">
+                  <option value="NLP Researcher">NLP Researcher</option>
+                  <option value="Social Media Analyst">Social Media Analyst</option>
+                  <option value="Student / Developer">Student / Developer</option>
+                  <option value="Evaluator">Evaluator</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <label class="field-label" for="reg-password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input id="reg-password" type="password" placeholder="Min 4 characters" minlength="4" required />
+            <button type="button" class="toggle-pw" data-target="reg-password" title="Show/Hide Password">👁</button>
+          </div>
+
+          <label class="field-label" for="reg-confirm">Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input id="reg-confirm" type="password" placeholder="Re-enter password" minlength="4" required />
+          </div>
+
+          <button class="btn-auth-submit register-btn" type="submit">✦ Create VAAKSETU Account</button>
+        </form>
+      </div>
+
+      <p class="auth-footer">Supports Telugu, Tamil, Kannada &amp; Malayalam • Native &amp; Romanized Scripts</p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Sticky Top Navbar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-block">
+          <div class="brand-logo">VS</div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-name">VAAKSETU</span>
+              <span class="brand-pill">MuRIL MTL</span>
+            </div>
+            <div class="brand-sub">Dravidian Code-Mixed Multi-Task NLP</div>
+          </div>
+        </div>
+
+        <nav class="nav-pills" id="main-nav">
+          <button class="nav-btn active" data-tab="overview" type="button">▤ Overview</button>
+          <button class="nav-btn" data-tab="studio" type="button">✦ Multimodal Studio</button>
+          <button class="nav-btn" data-tab="analytics" type="button">📊 Analytics</button>
+          <button class="nav-btn" data-tab="history" type="button">↺ History</button>
+          <button class="nav-btn" data-tab="stream" type="button">📡 X Stream Monitor</button>
+          <button class="nav-btn" data-tab="benchmarks" type="button">⚗ Model Benchmarks</button>
+        </nav>
+
+        <div class="user-block">
+          <div class="user-chip">
+            <span id="nav-avatar" class="user-avatar">U</span>
+            <div class="user-meta">
+              <span id="nav-user-name" class="user-name">User</span>
+              <span class="user-status"><i class="status-dot"></i> Signed In</span>
+            </div>
+          </div>
+          <button id="btn-logout" class="btn-logout" type="button">↪ Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero-banner">
+          <div class="hero-left">
+            <span class="hero-pill">▤ Shared-Encoder Multi-Task Transformer Architecture</span>
+            <div class="hero-title-row">
+              <h1>Welcome back, <span id="hero-user-name">Researcher</span></h1>
+              <button id="btn-edit-name" class="btn-edit-name" type="button">Edit Name</button>
+            </div>
+            <p>
+              Simultaneously classify <strong>Sentiment</strong>, <strong>Offensive Content</strong>, and
+              <strong>6-Class Emotions</strong> across Telugu, Tamil, Kannada, and Malayalam code-mixed social media posts.
+            </p>
+          </div>
+          <button id="btn-launch-studio" class="btn-hero-cta" type="button">✦ Launch Multimodal Studio →</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card border-indigo">
+            <div class="kpi-label">TOTAL USER ANALYSES</div>
+            <div id="kpi-total-analyses" class="kpi-value">0</div>
+            <div class="kpi-sub">Recorded in your private SQLite store</div>
+          </div>
+          <div class="kpi-card border-emerald">
+            <div class="kpi-label">DOMINANT SENTIMENT</div>
+            <div id="kpi-dom-sentiment" class="kpi-value emerald">—</div>
+            <div class="kpi-sub">Computed across all analysed posts</div>
+          </div>
+          <div class="kpi-card border-rose">
+            <div class="kpi-label">OFFENSIVE CONTENT RATE</div>
+            <div id="kpi-off-rate" class="kpi-value rose">0.0%</div>
+            <div class="kpi-sub">Binary head threshold (p ≥ 0.50)</div>
+          </div>
+          <div class="kpi-card border-amber">
+            <div class="kpi-label">DRAVIDIAN COVERAGE</div>
+            <div class="coverage-chips">
+              <span class="cov-pill te">తెలుగు: <b id="cov-te">0</b></span>
+              <span class="cov-pill ta">தமிழ்: <b id="cov-ta">0</b></span>
+              <span class="cov-pill kn">ಕನ್ನಡ: <b id="cov-kn">0</b></span>
+              <span class="cov-pill ml">മലയാളം: <b id="cov-ml">0</b></span>
+            </div>
+            <div class="kpi-sub">Native &amp; Romanized script detection</div>
+          </div>
+        </div>
+
+        <div class="overview-split">
+          <div class="card">
+            <div class="card-head">
+              <h3>↺ Recent Analyses</h3>
+              <button class="link-btn" id="btn-view-all-history" type="button">View History →</button>
+            </div>
+            <div id="overview-recent-list" class="recent-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>🌐 Dravidian Code-Mix Samples</h3>
+            </div>
+            <p class="card-hint">Click any sample sentence to test it immediately in the studio:</p>
+            <div class="sample-list">
+              <button class="sample-item te" type="button" data-lang="Telugu" data-text="Ee movie interval bang chala bagundi bro, kaani second half koncham slow ga undi.">
+                <div class="sample-top"><span class="sample-lang te">Telugu</span><span class="sample-tag">#TeluguCinema</span></div>
+                <div class="sample-text">Ee movie interval bang chala bagundi bro, kaani second half koncham slow ga undi.</div>
+              </button>
+              <button class="sample-item ta" type="button" data-lang="Tamil" data-text="Semma BGM da! Theatre la fans ellorum celebrate panranga, goosebumps guaranteed!">
+                <div class="sample-top"><span class="sample-lang ta">Tamil</span><span class="sample-tag">#Kollywood</span></div>
+                <div class="sample-text">Semma BGM da! Theatre la fans ellorum celebrate panranga, goosebumps guaranteed!</div>
+              </button>
+              <button class="sample-item kn" type="button" data-lang="Kannada" data-text="Traffic problem tumba worst agide guru, daily office ge hogodu kashta agide.">
+                <div class="sample-top"><span class="sample-lang kn">Kannada</span><span class="sample-tag">#Sandalwood</span></div>
+                <div class="sample-text">Traffic problem tumba worst agide guru, daily office ge hogodu kashta agide.</div>
+              </button>
+              <button class="sample-item ml" type="button" data-lang="Malayalam" data-text="Climax twist kandittu njan shock aayi poyi! Adipoli direction and acting.">
+                <div class="sample-top"><span class="sample-lang ml">Malayalam</span><span class="sample-tag">#Mollywood</span></div>
+                <div class="sample-text">Climax twist kandittu njan shock aayi poyi! Adipoli direction and acting.</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MULTIMODAL STUDIO ==================== -->
+      <section id="tab-studio" class="tab-panel">
+        <div class="card studio-card">
+          <div class="studio-header">
+            <div>
+              <h2>Multimodal Code-Mixed Analysis Studio</h2>
+              <p>3-Stage Dravidian Preprocessing + Shared-Encoder Multi-Task Inference</p>
+            </div>
+            <div class="studio-selectors">
+              <select id="studio-lang-select" class="select-pill">
+                <option value="Auto">Auto-Detect Language</option>
+                <option value="Telugu">Telugu (తెలుగు)</option>
+                <option value="Tamil">Tamil (தமிழ்)</option>
+                <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+                <option value="Malayalam">Malayalam (മലയാളം)</option>
+              </select>
+              <select id="studio-backbone-select" class="select-pill">
+                <option value="google/muril-base-cased">Backbone: MuRIL (Primary)</option>
+                <option value="ai4bharat/indic-bert">Backbone: IndicBERT</option>
+                <option value="xlm-roberta-large">Backbone: XLM-R Large</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mode-grid">
+            <button class="mode-btn active" data-mode="text" type="button">
+              <span class="mode-icon">📄</span>
+              <div><strong>Direct Text</strong><small>Native or Romanized</small></div>
+            </button>
+            <button class="mode-btn" data-mode="speech" type="button">
+              <span class="mode-icon">🎙</span>
+              <div><strong>Speech-to-Text</strong><small>Live Voice Mic</small></div>
+            </button>
+            <button class="mode-btn" data-mode="audio" type="button">
+              <span class="mode-icon">🔊</span>
+              <div><strong>Audio Upload</strong><small>WAV / MP3 / WebM</small></div>
+            </button>
+            <button class="mode-btn" data-mode="csv" type="button">
+              <span class="mode-icon">📑</span>
+              <div><strong>Batch CSV</strong><small>Bulk Corpus Import</small></div>
+            </button>
+          </div>
+
+          <!-- Voice / Audio / CSV helper strips -->
+          <div id="mode-speech-box" class="mode-helper hidden">
+            <div class="helper-row">
+              <button id="btn-mic-toggle" class="btn-mic" type="button">🎙 Start Voice Capture</button>
+              <span id="mic-status" class="helper-note">Click to dictate Dravidian code-mixed speech via browser Web Speech API, or type transcript below.</span>
+            </div>
+          </div>
+
+          <div id="mode-audio-box" class="mode-helper hidden">
+            <div class="helper-row">
+              <input id="audio-file-input" type="file" accept="audio/*" />
+              <span id="audio-file-info" class="helper-note">Upload an audio clip (.wav, .mp3, .webm) and review/edit its transcript below before MTL classification.</span>
+            </div>
+          </div>
+
+          <div id="mode-csv-box" class="mode-helper hidden">
+            <div class="helper-row">
+              <input id="csv-file-input" type="file" accept=".csv,.json,.jsonl" />
+              <input id="csv-dataset-name" type="text" class="mini-input" value="CustomUpload" placeholder="Dataset Name" />
+              <button id="btn-csv-upload" class="btn-secondary" type="button">📥 Ingest to Corpus &amp; Classify Sample</button>
+            </div>
+            <div id="csv-upload-status" class="helper-note">Supports CSV/JSON/JSONL up to 100,000 labelled examples.</div>
+          </div>
+
+          <textarea id="studio-textarea" class="studio-textarea" rows="4" placeholder="Enter Telugu, Tamil, Kannada, or Malayalam code-mixed post... e.g., Ee movie chala bagundi bro, super music!"></textarea>
+
+          <div class="studio-actions">
+            <span class="helper-note">Preserves authentic code-mixed lexical markers &amp; handles native + Romanized scripts.</span>
+            <button id="btn-analyze-studio" class="btn-primary-gradient" type="button">✦ Analyze Multi-Task NLP</button>
+          </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="studio-results" class="hidden">
+          <div class="report-bar">
+            <div class="report-title">
+              <span class="report-icon">📄</span>
+              <strong>Multi-Task Inference Report Ready</strong>
+              <span>• Includes Original Text, Transliteration, 3-Head Probabilities &amp; Attention Heatmap</span>
+            </div>
+            <button id="btn-export-report" class="btn-dark" type="button">⬇ Export Academic Report (PDF / Print)</button>
+          </div>
+
+          <div class="heads-grid">
+            <!-- Head A: Sentiment -->
+            <div class="head-card head-emerald">
+              <div class="head-top">
+                <span class="head-tag">HEAD A • SENTIMENT (4-CLASS)</span>
+                <span id="res-sent-conf" class="conf-pill emerald">0%</span>
+              </div>
+              <div id="res-sent-label" class="head-pred emerald">—</div>
+              <div id="res-sent-bars" class="prob-bars"></div>
+            </div>
+
+            <!-- Head B: Offensive -->
+            <div class="head-card head-blue">
+              <div class="head-top">
+                <span class="head-tag">HEAD B • OFFENSIVE (SIGMOID)</span>
+                <span id="res-off-conf" class="conf-pill emerald">0%</span>
+              </div>
+              <div id="res-off-label" class="head-pred emerald">—</div>
+              <div class="sigmoid-note">Raw Sigmoid Offensive Score: <b id="res-off-raw">0.0000</b></div>
+              <div id="res-off-bars" class="prob-bars"></div>
+            </div>
+
+            <!-- Head C: Emotion -->
+            <div class="head-card head-amber">
+              <div class="head-top">
+                <span class="head-tag">HEAD C • EMOTION (6-CLASS)</span>
+                <span id="res-emo-conf" class="conf-pill amber">0%</span>
+              </div>
+              <div id="res-emo-label" class="head-pred emerald">—</div>
+              <div id="res-emo-bars" class="prob-bars"></div>
+            </div>
+          </div>
+
+          <div class="trace-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>⇄ 3-Stage NLP Preprocessing Trace</h3>
+                <span id="res-latency-pill" class="meta-pill">Latency: 0 ms</span>
+              </div>
+              <div class="trace-meta-grid">
+                <div class="trace-box">
+                  <small>Detected Language</small>
+                  <strong id="res-lang-val">—</strong>
+                </div>
+                <div class="trace-box">
+                  <small>Script Composition</small>
+                  <strong id="res-script-val">—</strong>
+                </div>
+              </div>
+              <div class="trace-text-box">
+                <small>Original Input</small>
+                <div id="res-orig-text"></div>
+              </div>
+              <div class="trace-text-box translit">
+                <small>Aksharamukha Transliterated Native Text</small>
+                <div id="res-trans-text"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>▤ Subword Token Attention Heatmap (MuRIL WordPiece)</h3>
+                <span class="meta-pill">Max_Len=128</span>
+              </div>
+              <p class="card-hint">Darker indigo/purple highlights indicate higher relative self-attention salience during shared encoder pooling:</p>
+              <div id="res-attention-strip" class="attention-strip"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ANALYTICS ==================== -->
+      <section id="tab-analytics" class="tab-panel">
+        <div class="card filter-bar-card">
+          <div>
+            <h2>Interactive Sentiment, Offensive &amp; Emotion Analytics</h2>
+            <p>Real-time distributions computed across stored Dravidian code-mixed analyses.</p>
+          </div>
+          <div class="filter-controls">
+            <select id="ana-lang-filter" class="select-pill">
+              <option value="All">All Languages</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Kannada">Kannada</option>
+              <option value="Malayalam">Malayalam</option>
+            </select>
+            <select id="ana-scope-filter" class="select-pill">
+              <option value="all">All Platform Posts</option>
+              <option value="user">My Analyses Only</option>
+            </select>
+            <select id="ana-time-filter" class="select-pill">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="1h">Last Hour</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <h3>1. Sentiment Distribution</h3>
+            <div id="chart-sentiment-donut" class="svg-chart-wrap"></div>
+            <div id="legend-sentiment" class="chart-legend"></div>
+          </div>
+          <div class="card chart-card">
+            <h3>2. Cumulative Offensive Rate (%)</h3>
+            <div id="chart-offensive-line" class="svg-chart-wrap"></div>
+          </div>
+          <div class="card chart-card">
+            <h3>3. Emotion Classification Counts</h3>
+            <div id="chart-emotion-bars" class="svg-chart-wrap"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Classified Posts Table</h3>
+            <span id="ana-total-badge" class="meta-pill">0 posts</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>LANGUAGE</th>
+                  <th>ORIGINAL TEXT</th>
+                  <th>SENTIMENT</th>
+                  <th>OFFENSIVE</th>
+                  <th>EMOTION</th>
+                  <th>LATENCY</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: HISTORY ==================== -->
+      <section id="tab-history" class="tab-panel">
+        <div class="card filter-bar-card">
+          <div>
+            <h2>Analysis History</h2>
+            <p id="history-subtitle">Private user-scoped records stored in SQLite (0 total).</p>
+          </div>
+          <div class="filter-controls">
+            <input id="history-search" class="search-input" type="text" placeholder="🔍 Search text..." />
+            <select id="history-lang-filter" class="select-pill">
+              <option value="All">All Languages</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Kannada">Kannada</option>
+              <option value="Malayalam">Malayalam</option>
+            </select>
+            <button id="btn-clear-history" class="btn-danger-soft" type="button">🗑 Clear History</button>
+          </div>
+        </div>
+
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <!-- ==================== TAB 5: X STREAM MONITOR ==================== -->
+      <section id="tab-stream" class="tab-panel">
+        <div class="card stream-header-card">
+          <div class="stream-header-top">
+            <div>
+              <div class="amber-pill">ⓘ Research Demo Mode • Permitted DravidianCodeMix / Hasoc Sample Stream &amp; Twitter API v2</div>
+              <h2>Twitter / X Regional Code-Mixed Stream Monitor</h2>
+              <p>Real-time multi-task classification on incoming regional hashtag feeds with 30-second emotion chart refresh cycles.</p>
+            </div>
+            <div class="stream-btn-group">
+              <button id="btn-stream-toggle" class="btn-emerald" type="button">▶ Start Stream Monitor</button>
+              <button id="btn-stream-burst" class="btn-secondary" type="button">⚡ Stream 6 Posts</button>
+            </div>
+          </div>
+
+          <div class="stream-filters">
+            <select id="stream-lang-select" class="select-pill">
+              <option value="All">All Dravidian Languages</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Kannada">Kannada</option>
+              <option value="Malayalam">Malayalam</option>
+            </select>
+            <select id="stream-hashtag-select" class="select-pill">
+              <option value="">All Regional Hashtags</option>
+              <option value="#Telugu">#Telugu / #Tollywood</option>
+              <option value="#Tamil">#Tamil / #Kollywood</option>
+              <option value="#Kannada">#Kannada / #Sandalwood</option>
+              <option value="#Malayalam">#Malayalam / #Mollywood</option>
+            </select>
+            <input id="stream-bearer-input" class="search-input" type="password" placeholder="Optional Twitter/X API v2 Bearer Token" />
+          </div>
+        </div>
+
+        <div class="stream-split">
+          <div class="card">
+            <div class="card-head">
+              <h3>Incoming Classified Posts (<span id="stream-count">0</span>)</h3>
+              <span id="stream-mode-badge" class="meta-pill">Idle</span>
+            </div>
+            <div id="stream-feed-list" class="stream-feed-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Live Emotion Distribution</h3>
+                <small class="card-hint">Auto-syncs every 30 seconds across active stream window (<span id="stream-countdown">30</span>s).</small>
+              </div>
+              <button id="btn-stream-refresh" class="link-btn" type="button">Refresh Now</button>
+            </div>
+            <div id="stream-emotion-bars" class="stream-emotion-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: MODEL BENCHMARKS ==================== -->
+      <section id="tab-benchmarks" class="tab-panel">
+        <div class="card filter-bar-card">
+          <div>
+            <h2>DravidianCodeMix Benchmarks, Ablations &amp; Cross-Lingual Transfer</h2>
+            <p>SemEval-2022 Task 4 (Sentiment) &amp; SemEval-2023 Task 9 (Offensive) Macro-F1 Evaluations</p>
+          </div>
+          <button id="btn-rerun-benchmarks" class="btn-primary-gradient" type="button">🔁 Re-run Benchmark Suite</button>
+        </div>
+
+        <div class="bench-top-grid">
+          <div class="card">
+            <h3>Model &amp; Ablation Comparison (Macro-F1)</h3>
+            <div id="bench-chart-wrap" class="svg-chart-wrap"></div>
+          </div>
+          <div class="card">
+            <h3>NFR SLA &amp; Corpus Status</h3>
+            <div id="nfr-scorecard" class="nfr-grid"></div>
+            <div class="aug-box">
+              <h4>IndicTrans2 2x Back-Translation (FR-03)</h4>
+              <p>Generates 2x synthetic training examples for Kannada &amp; Malayalam, marked <code>is_augmented=True</code> and excluded from evaluation.</p>
+              <div class="aug-actions">
+                <button id="btn-run-augment" class="btn-emerald" type="button">🧬 Generate 2x Synthetic Kn+Ml</button>
+                <span id="aug-status" class="helper-note"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-bottom-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>Cross-Lingual Transfer Lab (FR-04)</h3>
+            </div>
+            <div class="helper-row">
+              <select id="xl-target-lang" class="select-pill">
+                <option value="Kannada">Telugu → Kannada</option>
+                <option value="Malayalam">Telugu → Malayalam</option>
+              </select>
+              <button id="btn-run-xl" class="btn-primary-gradient" type="button">🔀 Run Zero-Shot vs 32-Shot</button>
+            </div>
+            <div id="xl-results" class="xl-results"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Live MTL Loss Weighting Lab (α · Sentiment + β · Offensive + γ · Emotion)</h3>
+            </div>
+            <div class="mtl-sliders">
+              <label>α (Sentiment): <b id="val-alpha">1.0</b><input id="in-alpha" type="range" min="0.2" max="2.0" step="0.1" value="1.0" /></label>
+              <label>β (Offensive): <b id="val-beta">0.9</b><input id="in-beta" type="range" min="0.2" max="2.0" step="0.1" value="0.9" /></label>
+              <label>γ (Emotion): <b id="val-gamma">1.1</b><input id="in-gamma" type="range" min="0.2" max="2.0" step="0.1" value="1.1" /></label>
+            </div>
+            <div class="helper-row">
+              <label class="chk-label"><input id="in-gradnorm" type="checkbox" checked /> Enable GradNorm Adaptive Weighting</label>
+              <button id="btn-train-mtl" class="btn-secondary" type="button">🏋️ Train &amp; Update Live Model</button>
+            </div>
+            <div id="train-status" class="helper-note"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>All Saved Benchmark &amp; Ablation Experiment Runs</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>EXPERIMENT</th>
+                  <th>STUDY TYPE</th>
+                  <th>BACKBONE</th>
+                  <th>MODE</th>
+                  <th>SCOPE</th>
+                  <th>SENTIMENT F1</th>
+                  <th>OFFENSIVE F1</th>
+                  <th>EMOTION F1</th>
+                  <th>AVG F1</th>
+                </tr>
+              </thead>
+              <tbody id="bench-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Details Modal -->
+  <div id="details-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="card-head">
+        <h3>Post Analysis Details</h3>
+        <button id="btn-close-modal" class="btn-logout" type="button">✕ Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
