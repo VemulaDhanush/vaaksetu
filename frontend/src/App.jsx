@@ -36,7 +36,7 @@ function loadActiveSession() {
 
 export default function App() {
   const [user, setUser] = useState(loadActiveSession);
-  const [theme, setTheme] = useState(() => localStorage.getItem(THEME_KEY) || "light");
+  const [theme, setTheme] = useState(() => localStorage.getItem(THEME_KEY) || "dark");
   const [activeTab, setActiveTab] = useState("overview");
   const [records, setRecords] = useState([]);
 
@@ -73,6 +73,7 @@ export default function App() {
     sessionStorage.removeItem(EXIT_FLAG_KEY);
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(signedUser));
     setUser(signedUser);
+    setTheme("dark");
     setActiveTab("overview");
   };
 
