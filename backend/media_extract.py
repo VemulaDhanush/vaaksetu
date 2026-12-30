@@ -1,16 +1,34 @@
-"""Document (.pdf, .txt) and Image OCR extraction helpers for VAAKSETU."""
+"""Document (.pdf, .txt) and Image OCR extraction helpers for VAAKSETU.
+
+Cross-platform OCR:
+- On Linux/Render (when `tesseract` binary is installed): uses pytesseract with
+  English + Telugu/Tamil/Kannada/Malayalam/Hindi language packs.
+- On Windows (when `tesseract` is not installed): falls back to Windows built-in WinRT OCR.
+"""
 
 from __future__ import annotations
 
 import base64
 import io
 import os
+import shutil
 import subprocess
 import tempfile
 import time
 from typing import Any, Dict, List
 
 from PIL import Image
+
+_OCR_SCRIPT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ocr_winrt.ps1")
+
+_TESS_LANG_MAP = {
+    "te": "tel+eng",
+    "ta": "tam+eng",
+    "kn": "kan+eng",
+    "ml": "mal+eng",
+    "hi": "hin+eng",
+    "en": "eng",
+}
 
 
 def _decode_base64_payload(data_base64: str) -> bytes:
@@ -71,11 +89,8 @@ def extract_document_text(filename: str, content_base64: str) -> Dict[str, Any]:
     }
 
 
-_OCR_SCRIPT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ocr_winrt.ps1")
-
-
 def _run_windows_ocr(image_path: str) -> str:
-    """Invoke Windows built-in WinRT OCR engine via PowerShell (zero extra deps)."""
+    """Invoke Windows built-in WinRT OCR engine via PowerShell (zero extra deps on Windows)."""
     if not os.path.exists(_OCR_SCRIPT_PATH):
         raise RuntimeError(f"OCR helper script not found: {_OCR_SCRIPT_PATH}")
     proc = subprocess.run(
@@ -100,12 +115,28 @@ def _run_windows_ocr(image_path: str) -> str:
     return (proc.stdout or "").strip()
 
 
+def _run_tesseract_ocr(img: Image.Image, language_hint: str) -> tuple[str, str]:
+    import pytesseract
+
+    hint = (language_hint or "auto").lower().strip()
+    tess_lang = _TESS_LANG_MAP.get(hint, "eng")
+    try:
+        text = pytesseract.image_to_string(img, lang=tess_lang)
+        return (text or "").strip(), tess_lang
+    except Exception:
+        # Fallback to English if a specific traineddata pack is missing
+        if tess_lang != "eng":
+            text = pytesseract.image_to_string(img, lang="eng")
+            return (text or "").strip(), "eng"
+        raise
+
+
 def extract_image_ocr(
     filename: str,
     image_base64: str,
     language_hint: str = "auto",
 ) -> Dict[str, Any]:
-    """Extract text from uploaded screenshots or memes via Windows OCR."""
+    """Extract text from uploaded screenshots or memes using Tesseract (Linux) or WinRT (Windows)."""
     t0 = time.perf_counter()
     raw_bytes = _decode_base64_payload(image_base64)
     img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
@@ -115,17 +146,28 @@ def extract_image_ocr(
     if max(img.size) > max_dim:
         img.thumbnail((max_dim, max_dim))
 
-    tmp_fd, tmp_path = tempfile.mkstemp(suffix=".png")
-    os.close(tmp_fd)
-    try:
-        img.save(tmp_path, format="PNG")
-        extracted = _run_windows_ocr(tmp_path)
-    finally:
-        if os.path.exists(tmp_path):
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                pass
+    if shutil.which("tesseract"):
+        extracted, used_lang = _run_tesseract_ocr(img, language_hint)
+        method = "tesseract-ocr"
+        languages = used_lang.split("+")
+    elif os.name == "nt":
+        tmp_fd, tmp_path = tempfile.mkstemp(suffix=".png")
+        os.close(tmp_fd)
+        try:
+            img.save(tmp_path, format="PNG")
+            extracted = _run_windows_ocr(tmp_path)
+        finally:
+            if os.path.exists(tmp_path):
+                try:
+                    os.remove(tmp_path)
+                except OSError:
+                    pass
+        method = "windows-ocr"
+        languages = ["en-US" if language_hint in ("auto", "en", "") else language_hint]
+    else:
+        raise RuntimeError(
+            "Image OCR requires 'tesseract-ocr' on Linux servers. Rebuild the Docker image to enable OCR."
+        )
 
     lines = [line.strip() for line in extracted.splitlines() if line.strip()]
     clean_text = "\n".join(lines).strip()
@@ -134,9 +176,9 @@ def extract_image_ocr(
         "filename": filename,
         "text": clean_text,
         "line_count": len(lines),
-        "languages": ["en-US" if language_hint in ("auto", "en", "") else language_hint],
+        "languages": languages,
         "width": int(img.size[0]),
         "height": int(img.size[1]),
-        "method": "windows-ocr",
+        "method": method,
         "latency_ms": latency_ms,
     }

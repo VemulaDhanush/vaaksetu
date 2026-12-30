@@ -623,6 +623,8 @@ export default function StudioTab({
                   <option value="te">OCR Lang: Telugu + English</option>
                   <option value="ta">OCR Lang: Tamil + English</option>
                   <option value="kn">OCR Lang: Kannada + English</option>
+                  <option value="ml">OCR Lang: Malayalam + English</option>
+                  <option value="hi">OCR Lang: Hindi + English</option>
                 </select>
                 {imageFileRef.current && (
                   <button
